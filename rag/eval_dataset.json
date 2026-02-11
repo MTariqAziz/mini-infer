@@ -1,0 +1,362 @@
+[
+  {
+    "question": "When was the Turing Test proposed?",
+    "answer": "The Turing Test was proposed by Alan Turing in 1950 in his paper 'Computing Machinery and Intelligence'.",
+    "relevant_docs": ["ai_history.txt"],
+    "category": "ai_history"
+  },
+  {
+    "question": "Who coined the term 'artificial intelligence' and when?",
+    "answer": "The term 'artificial intelligence' was coined at the Dartmouth Conference in 1956, organized by John McCarthy, Marvin Minsky, Nathaniel Rochester, and Claude Shannon.",
+    "relevant_docs": ["ai_history.txt"],
+    "category": "ai_history"
+  },
+  {
+    "question": "What was the Lighthill Report?",
+    "answer": "The Lighthill Report was published in 1973 by mathematician James Lighthill for the British Science Research Council. It criticized AI research, concluding that AI had failed to achieve its ambitious goals.",
+    "relevant_docs": ["ai_history.txt"],
+    "category": "ai_history"
+  },
+  {
+    "question": "What was the R1 expert system used for?",
+    "answer": "The R1 system (also known as XCON), developed by John McDermott at Carnegie Mellon University in 1980, was used by Digital Equipment Corporation to configure orders for new computer systems, saving an estimated $40 million per year by 1986.",
+    "relevant_docs": ["ai_history.txt"],
+    "category": "ai_history"
+  },
+  {
+    "question": "When did IBM's Deep Blue defeat Garry Kasparov?",
+    "answer": "IBM's Deep Blue defeated world chess champion Garry Kasparov in 1997 in a six-game match.",
+    "relevant_docs": ["ai_history.txt"],
+    "category": "ai_history"
+  },
+  {
+    "question": "Who introduced Generative Adversarial Networks and when?",
+    "answer": "Ian Goodfellow introduced Generative Adversarial Networks (GANs) in 2014.",
+    "relevant_docs": ["ai_history.txt"],
+    "category": "ai_history"
+  },
+  {
+    "question": "What happened at the Dartmouth Conference in 1956?",
+    "answer": "The Dartmouth Conference in 1956 is considered the birth of AI as a formal academic discipline. It was organized by John McCarthy, Marvin Minsky, Nathaniel Rochester, and Claude Shannon at Dartmouth College in Hanover, New Hampshire.",
+    "relevant_docs": ["ai_history.txt"],
+    "category": "ai_history"
+  },
+  {
+    "question": "Who created ELIZA and what was it?",
+    "answer": "Joseph Weizenbaum created ELIZA at MIT in 1966. It was one of the first chatbot programs that simulated a Rogerian psychotherapist.",
+    "relevant_docs": ["ai_history.txt"],
+    "category": "ai_history"
+  },
+  {
+    "question": "What was the Transformer architecture and who introduced it?",
+    "answer": "The Transformer architecture was introduced in the 2017 paper 'Attention Is All You Need' by Vaswani et al. at Google. It revolutionized natural language processing with its self-attention mechanism.",
+    "relevant_docs": ["ai_history.txt"],
+    "category": "ai_history"
+  },
+  {
+    "question": "When was ChatGPT launched and how quickly did it grow?",
+    "answer": "ChatGPT was launched by OpenAI in November 2022 and reached 100 million users within two months, making it the fastest-growing consumer application in history at that time.",
+    "relevant_docs": ["ai_history.txt"],
+    "category": "ai_history"
+  },
+  {
+    "question": "What was Japan's Fifth Generation Computer Project?",
+    "answer": "Japan's Fifth Generation Computer Project was launched in 1982 with a budget of $850 million. It aimed to create computers that could carry on conversations, translate languages, and interpret images, but failed to meet most of its goals by 1992.",
+    "relevant_docs": ["ai_history.txt"],
+    "category": "ai_history"
+  },
+  {
+    "question": "Who are the 'Godfathers of Deep Learning'?",
+    "answer": "Geoffrey Hinton, Yann LeCun, and Yoshua Bengio are often referred to as the 'Godfathers of Deep Learning' for their foundational contributions to the field.",
+    "relevant_docs": ["ai_history.txt"],
+    "category": "ai_history"
+  },
+  {
+    "question": "What was AlexNet and why was it important?",
+    "answer": "AlexNet was a deep convolutional neural network developed by Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton that won the 2012 ImageNet competition by reducing the error rate from 26% to 15%. It is widely considered the watershed moment for deep learning.",
+    "relevant_docs": ["ai_history.txt"],
+    "category": "ai_history"
+  },
+  {
+    "question": "When did AlphaGo defeat Lee Sedol?",
+    "answer": "DeepMind's AlphaGo defeated world Go champion Lee Sedol 4-1 in March 2016.",
+    "relevant_docs": ["ai_history.txt"],
+    "category": "ai_history"
+  },
+  {
+    "question": "What programming language did John McCarthy develop for AI?",
+    "answer": "John McCarthy developed LISP in 1958, which became the dominant programming language for AI research for decades.",
+    "relevant_docs": ["ai_history.txt"],
+    "category": "ai_history"
+  },
+  {
+    "question": "What was BERT and when was it released?",
+    "answer": "BERT (Bidirectional Encoder Representations from Transformers) was released by Google in 2018. It set new benchmarks across multiple NLP tasks and demonstrated the power of pretraining large models on massive text corpora.",
+    "relevant_docs": ["ai_history.txt"],
+    "category": "ai_history"
+  },
+  {
+    "question": "What caused the second AI winter?",
+    "answer": "The second AI winter began in 1987 with the collapse of the LISP machine market as general-purpose desktop computers became powerful enough. Expert systems proved expensive to maintain, difficult to update, and brittle. Japan's Fifth Generation project failed by 1992.",
+    "relevant_docs": ["ai_history.txt"],
+    "category": "ai_history"
+  },
+  {
+    "question": "What are the three main types of machine learning?",
+    "answer": "The three main types of machine learning are supervised learning (learning from labeled data), unsupervised learning (finding patterns in unlabeled data), and reinforcement learning (learning through interaction with an environment using rewards and penalties).",
+    "relevant_docs": ["ml_basics.txt"],
+    "category": "ml_basics"
+  },
+  {
+    "question": "What is the difference between classification and regression?",
+    "answer": "Classification predicts a categorical label (such as spam vs. not spam), while regression predicts a continuous value (such as house prices). Both are supervised learning tasks.",
+    "relevant_docs": ["ml_basics.txt"],
+    "category": "ml_basics"
+  },
+  {
+    "question": "How does K-Means clustering work?",
+    "answer": "K-Means works iteratively: (1) initialize k centroids randomly, (2) assign each data point to the nearest centroid, (3) recalculate centroids as the mean of all assigned points, (4) repeat steps 2-3 until convergence.",
+    "relevant_docs": ["ml_basics.txt"],
+    "category": "ml_basics"
+  },
+  {
+    "question": "What is overfitting in machine learning?",
+    "answer": "Overfitting occurs when a model learns the training data too well, including its noise and random fluctuations, rather than the underlying pattern. An overfitted model performs excellently on training data but poorly on new, unseen data.",
+    "relevant_docs": ["ml_basics.txt"],
+    "category": "ml_basics"
+  },
+  {
+    "question": "What is the F1 score?",
+    "answer": "The F1 score is the harmonic mean of precision and recall: F1 = 2 * (precision * recall) / (precision + recall). It provides a single metric that balances both precision and recall, particularly useful when the class distribution is uneven.",
+    "relevant_docs": ["ml_basics.txt"],
+    "category": "ml_basics"
+  },
+  {
+    "question": "What is cross-validation?",
+    "answer": "Cross-validation is a resampling technique where data is divided into k equal folds. The model is trained k times, each time using k-1 folds for training and 1 fold for validation. The final performance is the average across all k iterations.",
+    "relevant_docs": ["ml_basics.txt"],
+    "category": "ml_basics"
+  },
+  {
+    "question": "What is L1 regularization?",
+    "answer": "L1 Regularization (Lasso) adds the sum of absolute values of weights to the loss function. This can drive some weights to exactly zero, effectively performing feature selection.",
+    "relevant_docs": ["ml_basics.txt"],
+    "category": "ml_basics"
+  },
+  {
+    "question": "What is L2 regularization?",
+    "answer": "L2 Regularization (Ridge) adds the sum of squared weights to the loss function. This penalizes large weights but rarely drives them to exactly zero.",
+    "relevant_docs": ["ml_basics.txt"],
+    "category": "ml_basics"
+  },
+  {
+    "question": "How do Support Vector Machines work?",
+    "answer": "SVMs find the hyperplane that best separates classes in the feature space, maximizing the margin between the closest data points of different classes (called support vectors). They can handle non-linear boundaries using the kernel trick.",
+    "relevant_docs": ["ml_basics.txt"],
+    "category": "ml_basics"
+  },
+  {
+    "question": "What is the typical split ratio for training, validation, and test sets?",
+    "answer": "The typical split is 60-80% for training, 10-20% for validation, and 10-20% for test. The training set is used to train the model, the validation set for hyperparameter tuning, and the test set for final evaluation.",
+    "relevant_docs": ["ml_basics.txt"],
+    "category": "ml_basics"
+  },
+  {
+    "question": "What is a random forest?",
+    "answer": "Random forests are an ensemble learning method that builds multiple decision trees and combines their predictions. Each tree is trained on a random subset of data (bootstrap sampling) and considers random features at each split. Predictions are made by majority vote or averaging.",
+    "relevant_docs": ["ml_basics.txt"],
+    "category": "ml_basics"
+  },
+  {
+    "question": "What are common feature engineering techniques?",
+    "answer": "Common feature engineering techniques include one-hot encoding for categorical variables, normalization and standardization, log transforms for skewed distributions, polynomial features, feature interaction, text vectorization (TF-IDF), time-based features, and binning continuous variables.",
+    "relevant_docs": ["ml_basics.txt"],
+    "category": "ml_basics"
+  },
+  {
+    "question": "What is the difference between precision and recall?",
+    "answer": "Precision is the ratio of true positives to all predicted positives (how many predicted positives are actually positive). Recall is the ratio of true positives to all actual positives (how many actual positives were correctly identified).",
+    "relevant_docs": ["ml_basics.txt"],
+    "category": "ml_basics"
+  },
+  {
+    "question": "What is AUC-ROC?",
+    "answer": "AUC-ROC (Area Under the Receiver Operating Characteristic Curve) measures a model's ability to discriminate between positive and negative classes across all classification thresholds. An AUC of 1.0 is perfect, while 0.5 is random guessing.",
+    "relevant_docs": ["ml_basics.txt"],
+    "category": "ml_basics"
+  },
+  {
+    "question": "How does backpropagation work in neural networks?",
+    "answer": "During training, neural networks adjust their weights using backpropagation and gradient descent to minimize a loss function. The error is propagated backwards through the network layers to update weights.",
+    "relevant_docs": ["ml_basics.txt"],
+    "category": "ml_basics"
+  },
+  {
+    "question": "What is dropout in neural networks?",
+    "answer": "Dropout is a regularization technique used in neural networks that randomly sets a fraction of neurons to zero during training, preventing co-adaptation of neurons and reducing overfitting.",
+    "relevant_docs": ["ml_basics.txt"],
+    "category": "ml_basics"
+  },
+  {
+    "question": "What is data leakage?",
+    "answer": "Data leakage is a common mistake where the test set is used for model selection or hyperparameter tuning, leading to overly optimistic performance estimates. The test set should never be used during training or tuning.",
+    "relevant_docs": ["ml_basics.txt"],
+    "category": "ml_basics"
+  },
+  {
+    "question": "What are the main data types in Python?",
+    "answer": "Python's main data types include integers (int), floating-point numbers (float), complex numbers (complex), strings (str), lists (mutable sequences), tuples (immutable sequences), dictionaries (dict, key-value mappings), sets (unique elements), and booleans (bool).",
+    "relevant_docs": ["python_guide.txt"],
+    "category": "python"
+  },
+  {
+    "question": "What are f-strings in Python?",
+    "answer": "F-strings (formatted string literals) were introduced in Python 3.6 and provide a concise way to embed expressions inside strings using the syntax f\"Hello, {name}!\".",
+    "relevant_docs": ["python_guide.txt"],
+    "category": "python"
+  },
+  {
+    "question": "What is a decorator in Python?",
+    "answer": "Decorators are functions that modify the behavior of other functions. They use the @decorator_name syntax placed above the function definition. Common use cases include logging, authentication, caching, and timing.",
+    "relevant_docs": ["python_guide.txt"],
+    "category": "python"
+  },
+  {
+    "question": "What are Python generators?",
+    "answer": "Generator functions use the yield keyword to produce a sequence of values lazily, one at a time. They are memory-efficient for large datasets because they do not store all values in memory.",
+    "relevant_docs": ["python_guide.txt"],
+    "category": "python"
+  },
+  {
+    "question": "How does inheritance work in Python?",
+    "answer": "Python supports single and multiple inheritance. A child class inherits all methods and attributes from its parent class and can override them. The super() function calls methods from the parent class, and Method Resolution Order (MRO) determines the search order using C3 linearization.",
+    "relevant_docs": ["python_guide.txt"],
+    "category": "python"
+  },
+  {
+    "question": "What are Python dataclasses?",
+    "answer": "Dataclasses, introduced in Python 3.7, use the @dataclass decorator to automatically generate __init__, __repr__, __eq__, and other special methods based on class field annotations, reducing boilerplate code.",
+    "relevant_docs": ["python_guide.txt"],
+    "category": "python"
+  },
+  {
+    "question": "How do you handle files in Python?",
+    "answer": "Python uses the open() function with context managers (with statement) for file handling, which automatically closes files. Common modes are 'r' (read), 'w' (write), 'a' (append), 'b' (binary). The pathlib module provides an object-oriented interface.",
+    "relevant_docs": ["python_guide.txt"],
+    "category": "python"
+  },
+  {
+    "question": "What is duck typing in Python?",
+    "answer": "Duck typing is Python's approach to polymorphism: 'if it walks like a duck and quacks like a duck, it is a duck.' Objects are evaluated by their behavior, not their type.",
+    "relevant_docs": ["python_guide.txt"],
+    "category": "python"
+  },
+  {
+    "question": "What is the purpose of virtual environments in Python?",
+    "answer": "Virtual environments provide isolated Python environments for different projects, preventing dependency conflicts between projects. They can be created with venv (built-in), uv, or virtualenv.",
+    "relevant_docs": ["python_guide.txt"],
+    "category": "python"
+  },
+  {
+    "question": "What are type hints in Python?",
+    "answer": "Type hints (introduced in Python 3.5 via PEP 484) allow developers to annotate expected types of variables, function parameters, and return values. While Python remains dynamically typed at runtime, type hints enable static analysis tools like mypy and pyright to catch errors.",
+    "relevant_docs": ["python_guide.txt"],
+    "category": "python"
+  },
+  {
+    "question": "What is the pathlib module used for?",
+    "answer": "The pathlib module, introduced in Python 3.4, provides an object-oriented interface for filesystem paths. Path objects support operations like exists(), is_file(), is_dir(), mkdir(), glob(), read_text(), and write_text().",
+    "relevant_docs": ["python_guide.txt"],
+    "category": "python"
+  },
+  {
+    "question": "What are Python's error handling mechanisms?",
+    "answer": "Python uses try/except blocks for exception handling, with optional else (runs if no error) and finally (always runs) clauses. Custom exceptions are created by subclassing Exception. The raise keyword explicitly raises exceptions.",
+    "relevant_docs": ["python_guide.txt"],
+    "category": "python"
+  },
+  {
+    "question": "What is the difference between lists and tuples in Python?",
+    "answer": "Lists are mutable ordered sequences defined with square brackets, while tuples are immutable ordered sequences defined with parentheses. Tuples are often used for returning multiple values, as dictionary keys, and for data that should not be modified.",
+    "relevant_docs": ["python_guide.txt"],
+    "category": "python"
+  },
+  {
+    "question": "What is pyproject.toml?",
+    "answer": "pyproject.toml is the modern standard for Python project configuration (PEP 518, PEP 621). It replaces setup.py, setup.cfg, and requirements.txt with a single unified configuration file for project metadata, dependencies, and tool settings.",
+    "relevant_docs": ["python_guide.txt"],
+    "category": "python"
+  },
+  {
+    "question": "What is structural pattern matching in Python?",
+    "answer": "Python 3.10 introduced structural pattern matching with the match/case syntax, providing a way to match values against patterns similar to switch/case statements in other languages.",
+    "relevant_docs": ["python_guide.txt"],
+    "category": "python"
+  },
+  {
+    "question": "What is the asyncio module?",
+    "answer": "asyncio is a Python standard library framework for writing asynchronous code using async/await syntax, event loops, and coroutines.",
+    "relevant_docs": ["python_guide.txt"],
+    "category": "python"
+  },
+  {
+    "question": "Who created Python and when was it first released?",
+    "answer": "Python was created by Guido van Rossum and first released in 1991.",
+    "relevant_docs": ["python_guide.txt"],
+    "category": "python"
+  },
+  {
+    "question": "What is the kernel trick in SVMs?",
+    "answer": "The kernel trick in SVMs maps data into a higher-dimensional space where linear separation is possible, allowing SVMs to handle non-linear decision boundaries. Common kernels include linear, polynomial, and RBF (Radial Basis Function).",
+    "relevant_docs": ["ml_basics.txt"],
+    "category": "ml_basics"
+  },
+  {
+    "question": "What is early stopping?",
+    "answer": "Early stopping is a regularization technique that monitors validation performance during training and stops when it begins to degrade, even if training loss continues to decrease.",
+    "relevant_docs": ["ml_basics.txt"],
+    "category": "ml_basics"
+  },
+  {
+    "question": "What is the difference between *args and **kwargs in Python?",
+    "answer": "In Python, *args collects variable positional arguments into a tuple, while **kwargs collects variable keyword arguments into a dictionary. The parameter order is: regular parameters, *args, keyword-only parameters, **kwargs.",
+    "relevant_docs": ["python_guide.txt"],
+    "category": "python"
+  },
+  {
+    "question": "What was the Perceptron?",
+    "answer": "The Perceptron was an early neural network invented by Frank Rosenblatt in 1958 that could learn to classify simple patterns. Its limitations were exposed in the 1969 book 'Perceptrons' by Minsky and Papert.",
+    "relevant_docs": ["ai_history.txt"],
+    "category": "ai_history"
+  },
+  {
+    "question": "What is Geoffrey Hinton known for?",
+    "answer": "Geoffrey Hinton, along with Simon Osindero and Yee-Whye Teh, published a breakthrough paper in 2006 on training deep belief networks, launching the deep learning revolution. He is one of the 'Godfathers of Deep Learning' and co-developed AlexNet.",
+    "relevant_docs": ["ai_history.txt"],
+    "category": "ai_history"
+  },
+  {
+    "question": "What is logistic regression used for?",
+    "answer": "Despite its name, logistic regression is a classification algorithm that uses the sigmoid function to model the probability of a binary outcome. It is widely used in medical diagnosis, credit scoring, and marketing analytics.",
+    "relevant_docs": ["ml_basics.txt"],
+    "category": "ml_basics"
+  },
+  {
+    "question": "What are decision trees and what are their advantages?",
+    "answer": "Decision trees recursively split data based on feature values, creating a tree-like structure. Their advantages include interpretability, ability to handle numerical and categorical data, and minimal data preprocessing. However, they are prone to overfitting.",
+    "relevant_docs": ["ml_basics.txt"],
+    "category": "ml_basics"
+  },
+  {
+    "question": "What are Python's common string methods?",
+    "answer": "Common Python string methods include split(), join(), strip(), replace(), upper(), lower(), find(), startswith(), and endswith().",
+    "relevant_docs": ["python_guide.txt"],
+    "category": "python"
+  },
+  {
+    "question": "What is the collections module in Python?",
+    "answer": "The collections module provides specialized container types including namedtuple, deque, Counter, OrderedDict, and defaultdict.",
+    "relevant_docs": ["python_guide.txt"],
+    "category": "python"
+  }
+]

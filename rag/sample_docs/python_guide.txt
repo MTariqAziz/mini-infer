@@ -1,0 +1,161 @@
+Python Programming Guide
+
+Introduction
+
+Python is a high-level, interpreted programming language created by Guido van Rossum and first released in 1991. It emphasizes code readability with its use of significant indentation and supports multiple programming paradigms, including procedural, object-oriented, and functional programming. Python's philosophy is captured in "The Zen of Python" (PEP 20), which includes principles like "Simple is better than complex" and "Readability counts."
+
+Data Types and Variables
+
+Python is dynamically typed, meaning you do not need to declare variable types explicitly. The interpreter infers the type at runtime.
+
+Numeric Types: Python supports integers (int) with arbitrary precision, floating-point numbers (float) based on IEEE 754 double precision, and complex numbers (complex) written as a + bj. Python 3 unified int and long into a single int type.
+
+Strings: Strings (str) in Python are immutable sequences of Unicode characters. They can be defined with single quotes ('hello'), double quotes ("hello"), or triple quotes for multiline strings ('''hello''' or \"\"\"hello\"\"\"). Common string methods include split(), join(), strip(), replace(), upper(), lower(), find(), startswith(), and endswith(). F-strings (formatted string literals), introduced in Python 3.6, provide a concise way to embed expressions: f"Hello, {name}!".
+
+Lists: Lists are mutable, ordered sequences that can hold items of different types. They are defined with square brackets: my_list = [1, "two", 3.0]. Lists support indexing, slicing, appending (append), extending (extend), inserting (insert), removing (remove, pop), and sorting (sort, sorted).
+
+Tuples: Tuples are immutable, ordered sequences defined with parentheses: my_tuple = (1, 2, 3). They are often used for returning multiple values from functions, as dictionary keys, and for data that should not be modified.
+
+Dictionaries: Dictionaries (dict) are mutable, unordered (in Python 3.6+ insertion-ordered) mappings from keys to values. They are defined with curly braces: my_dict = {"name": "Alice", "age": 30}. Common operations include get(), keys(), values(), items(), update(), and pop(). Dictionary comprehensions provide a concise way to create dictionaries.
+
+Sets: Sets are unordered collections of unique elements defined with curly braces or set(). They support mathematical set operations: union (|), intersection (&), difference (-), and symmetric difference (^). Sets are useful for deduplication and membership testing.
+
+Booleans: Python's boolean type (bool) has two values: True and False. Falsy values include False, None, 0, empty sequences, and empty mappings.
+
+Control Flow
+
+If/Elif/Else: Python uses if, elif, and else for conditional execution. The conditions are evaluated in order, and the block corresponding to the first true condition is executed. Python does not have a switch/case statement in versions before 3.10. Python 3.10 introduced structural pattern matching with the match/case syntax.
+
+For Loops: Python's for loop iterates over any iterable object (lists, tuples, strings, dictionaries, ranges, generators). The range() function generates sequences of numbers. The enumerate() function provides both the index and value during iteration. The zip() function allows iterating over multiple iterables simultaneously.
+
+While Loops: While loops execute a block of code as long as a condition is true. They are useful when the number of iterations is not known in advance. The break statement exits the loop, and continue skips to the next iteration.
+
+List Comprehensions: List comprehensions provide a concise way to create lists: [x**2 for x in range(10) if x % 2 == 0]. Dictionary and set comprehensions follow similar syntax.
+
+Functions and Decorators
+
+Functions in Python are defined using the def keyword. They are first-class objects, meaning they can be assigned to variables, passed as arguments, and returned from other functions.
+
+Parameters can have default values: def greet(name, greeting="Hello"). Python supports positional arguments, keyword arguments, *args (variable positional arguments), and **kwargs (variable keyword arguments). The order is: regular parameters, *args, keyword-only parameters, **kwargs.
+
+Lambda Functions: Lambda functions are anonymous, single-expression functions: square = lambda x: x**2. They are commonly used with functions like map(), filter(), and sorted().
+
+Decorators: Decorators are functions that modify the behavior of other functions. They use the @decorator_name syntax placed above the function definition. Common use cases include logging, authentication, caching, and timing. The functools.wraps decorator preserves the original function's metadata when writing decorators.
+
+Example: @staticmethod, @classmethod, @property are built-in decorators. @functools.lru_cache provides memoization for function calls.
+
+Generators: Generator functions use the yield keyword to produce a sequence of values lazily, one at a time. They are memory-efficient for large datasets because they do not store all values in memory. Generator expressions use syntax similar to list comprehensions but with parentheses: (x**2 for x in range(10)).
+
+Classes and Object-Oriented Programming
+
+Python supports object-oriented programming with classes. A class is defined using the class keyword. The __init__ method is the constructor, and self refers to the instance.
+
+Inheritance: Python supports single and multiple inheritance. A child class inherits all methods and attributes from its parent class and can override them. The super() function calls a method from the parent class. Method Resolution Order (MRO) determines the order in which base classes are searched, using the C3 linearization algorithm.
+
+Encapsulation: Python uses naming conventions for access control. A single underscore prefix (_variable) indicates a protected member (convention only). A double underscore prefix (__variable) triggers name mangling, making the attribute harder (but not impossible) to access from outside the class.
+
+Polymorphism: Python supports polymorphism through duck typing ("if it walks like a duck and quacks like a duck, it is a duck"). Objects are evaluated by their behavior, not their type. Abstract base classes (from the abc module) can enforce method implementation in subclasses.
+
+Special Methods (Dunder Methods): Python classes can implement special methods like __str__ (string representation), __repr__ (developer representation), __len__ (length), __getitem__ (indexing), __iter__ (iteration), __eq__ (equality), __lt__ (less than), __add__ (addition), and __enter__/__exit__ (context manager protocol).
+
+Dataclasses: Introduced in Python 3.7, the @dataclass decorator automatically generates __init__, __repr__, __eq__, and other special methods based on class field annotations. They reduce boilerplate code for classes primarily used to store data.
+
+File Handling
+
+Python provides built-in functions for file operations. The open() function opens a file and returns a file object. Common modes include 'r' (read), 'w' (write), 'a' (append), 'b' (binary), and 'x' (exclusive creation).
+
+The recommended approach is to use context managers (with statement), which automatically handle file closing:
+
+with open('file.txt', 'r') as f:
+    content = f.read()
+
+Methods include read() (entire file), readline() (single line), readlines() (list of lines), write() (write string), and writelines() (write list of strings).
+
+The pathlib module (introduced in Python 3.4) provides an object-oriented interface for filesystem paths. Path objects support operations like exists(), is_file(), is_dir(), mkdir(), glob(), read_text(), and write_text().
+
+For structured data, Python provides the json module for JSON files, the csv module for CSV files, and third-party libraries like pandas for complex data manipulation.
+
+Error Handling
+
+Python uses try/except blocks for exception handling. The basic structure is:
+
+try:
+    risky_operation()
+except SpecificError as e:
+    handle_error(e)
+except (TypeError, ValueError):
+    handle_multiple_errors()
+else:
+    run_if_no_error()
+finally:
+    always_run_cleanup()
+
+Common built-in exceptions include ValueError, TypeError, KeyError, IndexError, FileNotFoundError, AttributeError, ImportError, ZeroDivisionError, and RuntimeError.
+
+Custom exceptions are created by subclassing Exception or its subclasses. This allows for domain-specific error handling and clearer error messages. The raise keyword is used to explicitly raise exceptions.
+
+Context managers (with statement) provide a clean way to handle resource management, ensuring proper cleanup even if exceptions occur. Custom context managers can be created using the __enter__ and __exit__ methods or the @contextmanager decorator from contextlib.
+
+Standard Library Highlights
+
+Python's standard library is extensive, following the "batteries included" philosophy:
+
+os and sys: Operating system interfaces, system-specific parameters, command-line arguments, and environment variables.
+
+pathlib: Object-oriented filesystem paths with methods for common operations.
+
+collections: Specialized container types including namedtuple, deque, Counter, OrderedDict, and defaultdict.
+
+itertools: Functions for creating iterators for efficient looping, including chain, combinations, permutations, product, and groupby.
+
+functools: Higher-order functions including reduce, partial, lru_cache, and wraps.
+
+datetime: Date and time handling with datetime, date, time, and timedelta classes.
+
+json: JSON encoding and decoding with json.dumps() and json.loads().
+
+re: Regular expression support for pattern matching and text manipulation.
+
+logging: Flexible logging framework with multiple severity levels (DEBUG, INFO, WARNING, ERROR, CRITICAL) and configurable handlers.
+
+unittest: Built-in testing framework with test discovery, assertions, fixtures, and mocking.
+
+typing: Support for type hints (introduced in Python 3.5) with types like List, Dict, Optional, Union, and Callable.
+
+concurrent.futures: High-level interface for asynchronously executing callables using threads (ThreadPoolExecutor) or processes (ProcessPoolExecutor).
+
+asyncio: Framework for writing asynchronous code using async/await syntax, event loops, and coroutines.
+
+Virtual Environments
+
+Virtual environments provide isolated Python environments for different projects, preventing dependency conflicts between projects.
+
+venv: Python's built-in module for creating virtual environments. Usage: python -m venv myenv. Activate on Windows with myenv\Scripts\activate and on Unix with source myenv/bin/activate.
+
+uv: A modern, fast Python package installer and resolver written in Rust. It can create virtual environments (uv venv), install packages (uv pip install), and manage project dependencies. It is significantly faster than pip for dependency resolution and installation.
+
+virtualenv: A third-party tool that provides additional features over venv, such as faster creation and support for older Python versions.
+
+Package Management
+
+pip: Python's standard package installer. Common commands include pip install package_name, pip install -r requirements.txt, pip freeze > requirements.txt, and pip uninstall package_name. Pip installs packages from the Python Package Index (PyPI).
+
+uv: A modern alternative to pip that provides faster dependency resolution and installation. It supports the same commands as pip but with better performance. uv also supports lock files for reproducible builds.
+
+pyproject.toml: The modern standard for Python project configuration (PEP 518, PEP 621). It replaces setup.py, setup.cfg, and requirements.txt with a single unified configuration file. It defines project metadata, dependencies, build system requirements, and tool-specific settings.
+
+Poetry: A dependency management and packaging tool that uses pyproject.toml. It provides a lock file (poetry.lock) for reproducible builds, virtual environment management, and package publishing.
+
+Type Hints
+
+Type hints (introduced in Python 3.5 via PEP 484) allow developers to annotate the expected types of variables, function parameters, and return values. While Python remains dynamically typed at runtime, type hints enable static analysis tools like mypy, pyright, and pytype to catch type errors before execution.
+
+Basic syntax: def greet(name: str) -> str: return f"Hello, {name}"
+
+Common types from the typing module include List[int], Dict[str, int], Optional[str] (equivalent to str | None in Python 3.10+), Union[int, str], Tuple[int, ...], Callable[[int], str], and Any.
+
+Python 3.9+ allows using built-in types directly in annotations: list[int] instead of List[int]. Python 3.10 introduced the union operator: int | str instead of Union[int, str]. Python 3.12 introduced type parameter syntax for generic classes and functions.
+
+TypedDict allows specifying types for dictionary keys. Protocol (structural subtyping) allows defining interfaces without explicit inheritance. Literal restricts values to specific constants.
+
+Type hints improve code documentation, enable IDE autocompletion, and help catch bugs early. They are widely adopted in modern Python projects and are considered a best practice for production code.

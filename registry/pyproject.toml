@@ -1,0 +1,13 @@
+[project]
+name = "platform-registry"
+version = "0.1.0"
+description = "Model Registry for AI Inference Platform"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.34.0",
+    "python-multipart>=0.0.18",
+    "aiofiles>=24.1.0",
+    "httpx>=0.28.0",
+    "prometheus-client>=0.21.0",
+]

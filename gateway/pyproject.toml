@@ -1,0 +1,13 @@
+[project]
+name = "platform-gateway"
+version = "0.1.0"
+description = "API Gateway for AI Inference Platform"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.34.0",
+    "redis>=5.2.0",
+    "prometheus-client>=0.21.0",
+    "pyyaml>=6.0.2",
+    "httpx>=0.28.0",
+]

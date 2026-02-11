@@ -1,0 +1,123 @@
+---
+# System packages
+- name: Install prerequisites
+  ansible.builtin.apt:
+    name:
+      - apt-transport-https
+      - ca-certificates
+      - curl
+      - software-properties-common
+      - python3-pip
+      - git
+    state: present
+    update_cache: true
+
+# Docker
+- name: Add Docker GPG key
+  ansible.builtin.apt_key:
+    url: https://download.docker.com/linux/ubuntu/gpg
+    state: present
+  ignore_errors: true
+
+- name: Add Docker repository
+  ansible.builtin.apt_repository:
+    repo: "deb https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
+    state: present
+  ignore_errors: true
+
+- name: Install Docker Engine
+  ansible.builtin.apt:
+    name:
+      - docker-ce
+      - docker-ce-cli
+      - containerd.io
+      - docker-compose-plugin
+    state: present
+    update_cache: true
+  ignore_errors: true
+
+- name: Start Docker service
+  ansible.builtin.systemd:
+    name: docker
+    state: started
+    enabled: true
+  ignore_errors: true
+
+# NVIDIA drivers
+- name: Add NVIDIA drivers PPA
+  ansible.builtin.apt_repository:
+    repo: "ppa:graphics-drivers/ppa"
+    state: present
+  ignore_errors: true
+
+- name: Install NVIDIA driver
+  ansible.builtin.apt:
+    name: "nvidia-driver-{{ nvidia_driver_version }}"
+    state: present
+    update_cache: true
+  ignore_errors: true
+
+# NVIDIA Container Toolkit
+- name: Add NVIDIA Container Toolkit repository
+  ansible.builtin.shell: |
+    curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg
+    curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | \
+      sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | \
+      tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
+  ignore_errors: true
+
+- name: Install NVIDIA Container Toolkit
+  ansible.builtin.apt:
+    name: nvidia-container-toolkit
+    state: present
+    update_cache: true
+  ignore_errors: true
+
+- name: Configure Docker for NVIDIA runtime
+  ansible.builtin.shell: nvidia-ctk runtime configure --runtime=docker
+  ignore_errors: true
+
+- name: Restart Docker for GPU support
+  ansible.builtin.systemd:
+    name: docker
+    state: restarted
+  ignore_errors: true
+
+# Deploy platform
+- name: Create platform directory
+  ansible.builtin.file:
+    path: "{{ platform_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Copy platform files
+  ansible.builtin.synchronize:
+    src: "{{ playbook_dir }}/../../"
+    dest: "{{ platform_dir }}/"
+    rsync_opts:
+      - "--exclude=.git"
+      - "--exclude=iac"
+      - "--exclude=cli/node_modules"
+
+- name: Start platform with Docker Compose
+  ansible.builtin.shell: |
+    cd {{ platform_dir }}
+    docker compose up -d
+  ignore_errors: true
+
+# Health check
+- name: Wait for gateway to be ready
+  ansible.builtin.uri:
+    url: "http://localhost:8000/health"
+    method: GET
+    status_code: 200
+  register: health_check
+  retries: 10
+  delay: 5
+  until: health_check.status == 200
+  ignore_errors: true
+
+- name: Show platform health
+  ansible.builtin.debug:
+    msg: "Gateway health: {{ health_check.json | default('not available') }}"
+  ignore_errors: true

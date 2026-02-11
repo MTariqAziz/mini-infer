@@ -1,0 +1,220 @@
+services:
+  # ==================== Infrastructure ====================
+  redis:
+    image: redis:7-alpine
+    container_name: platform-redis
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - platform-net
+    restart: unless-stopped
+
+  # ==================== Inference Pool ====================
+  traefik:
+    image: traefik:v3.3
+    container_name: platform-traefik
+    command:
+      - "--api.insecure=true"
+      - "--api.dashboard=true"
+      - "--providers.file.filename=/etc/traefik/dynamic.yml"
+      - "--providers.file.watch=true"
+      - "--entrypoints.ollama.address=:11434"
+      - "--log.level=INFO"
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./inference-pool/traefik.yml:/etc/traefik/dynamic.yml:ro
+    networks:
+      - platform-net
+    depends_on:
+      ollama-1:
+        condition: service_healthy
+      ollama-2:
+        condition: service_healthy
+    restart: unless-stopped
+
+  ollama-1:
+    image: ollama/ollama
+    container_name: platform-ollama-1
+    entrypoint: ["/bin/bash", "/entrypoint.sh"]
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-smollm2:360m}
+      - NVIDIA_VISIBLE_DEVICES=all
+    volumes:
+      - ollama-1-data:/root/.ollama
+      - ./inference-pool/entrypoint.sh:/entrypoint.sh:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 90s
+    networks:
+      - platform-net
+    restart: unless-stopped
+
+  ollama-2:
+    image: ollama/ollama
+    container_name: platform-ollama-2
+    entrypoint: ["/bin/bash", "/entrypoint.sh"]
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-smollm2:360m}
+      - NVIDIA_VISIBLE_DEVICES=all
+    volumes:
+      - ollama-2-data:/root/.ollama
+      - ./inference-pool/entrypoint.sh:/entrypoint.sh:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 90s
+    networks:
+      - platform-net
+    restart: unless-stopped
+
+  # ==================== Application Services ====================
+  gateway:
+    build: ./gateway
+    container_name: platform-gateway
+    ports:
+      - "8000:8000"
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      OLLAMA_BASE: http://traefik:11434
+      REGISTRY_BASE: http://registry:8001
+      RAG_BASE: http://rag:8002
+      FINETUNE_BASE: http://finetuning:8003
+      AGENT_BASE: http://agent:8004
+      DEFAULT_MODEL: ${OLLAMA_MODEL:-smollm2:360m}
+    depends_on:
+      redis:
+        condition: service_healthy
+      traefik:
+        condition: service_started
+    networks:
+      - platform-net
+    restart: unless-stopped
+
+  registry:
+    build: ./registry
+    container_name: platform-registry
+    environment:
+      DB_PATH: /data/registry.db
+      ARTIFACTS_DIR: /data/artifacts
+    volumes:
+      - registry-data:/data
+    networks:
+      - platform-net
+    restart: unless-stopped
+
+  rag:
+    build: ./rag
+    container_name: platform-rag
+    environment:
+      OLLAMA_BASE_URL: http://traefik:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-smollm2:360m}
+      CHROMA_DIR: /data/chroma_db
+      FEEDBACK_DB_PATH: /data/feedback.db
+    volumes:
+      - rag-data:/data
+    networks:
+      - platform-net
+    restart: unless-stopped
+
+  finetuning:
+    build: ./finetuning
+    container_name: platform-finetuning
+    environment:
+      MLFLOW_TRACKING_URI: "file:///data/mlruns"
+      DEFAULT_MODEL: HuggingFaceTB/SmolLM2-135M-Instruct
+      OUTPUT_DIR: /data/outputs
+    volumes:
+      - finetuning-data:/data
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    networks:
+      - platform-net
+    restart: unless-stopped
+
+  agent:
+    build: ./agent
+    container_name: platform-agent
+    environment:
+      OLLAMA_BASE: http://traefik:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-smollm2:360m}
+    networks:
+      - platform-net
+    restart: unless-stopped
+
+  # ==================== Observability ====================
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: platform-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./observability/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    networks:
+      - platform-net
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.5.1
+    container_name: platform-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      - prometheus
+    networks:
+      - platform-net
+    restart: unless-stopped
+
+volumes:
+  redis-data:
+  ollama-1-data:
+  ollama-2-data:
+  registry-data:
+  rag-data:
+  finetuning-data:
+  prometheus-data:
+  grafana-data:
+
+networks:
+  platform-net:
+    driver: bridge

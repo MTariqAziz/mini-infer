@@ -1,0 +1,51 @@
+{"instruction": "What is the capital of France?", "response": "The capital of France is Paris."}
+{"instruction": "Explain photosynthesis in one sentence.", "response": "Photosynthesis is the process by which plants convert sunlight, water, and carbon dioxide into glucose and oxygen."}
+{"instruction": "What is 15 multiplied by 7?", "response": "15 multiplied by 7 is 105."}
+{"instruction": "List three primary colors.", "response": "The three primary colors are red, blue, and yellow."}
+{"instruction": "Write a haiku about programming.", "response": "Code flows like water\nBugs hide in the smallest lines\nTests bring the truth out"}
+{"instruction": "What does CPU stand for?", "response": "CPU stands for Central Processing Unit."}
+{"instruction": "Summarize what gravity is.", "response": "Gravity is a fundamental force that attracts objects with mass toward each other, keeping planets in orbit and objects grounded on Earth."}
+{"instruction": "Convert 100 degrees Celsius to Fahrenheit.", "response": "100 degrees Celsius is 212 degrees Fahrenheit."}
+{"instruction": "What is the largest planet in our solar system?", "response": "The largest planet in our solar system is Jupiter."}
+{"instruction": "Define the word 'algorithm'.", "response": "An algorithm is a step-by-step set of instructions designed to perform a specific task or solve a particular problem."}
+{"instruction": "What year did World War II end?", "response": "World War II ended in 1945."}
+{"instruction": "Explain what a neural network is in simple terms.", "response": "A neural network is a computer system inspired by the human brain that learns patterns from data by passing information through layers of connected nodes."}
+{"instruction": "What is the chemical formula for water?", "response": "The chemical formula for water is H2O."}
+{"instruction": "Name the four seasons.", "response": "The four seasons are spring, summer, autumn (fall), and winter."}
+{"instruction": "What is the speed of light?", "response": "The speed of light in a vacuum is approximately 299,792,458 meters per second, or about 186,000 miles per second."}
+{"instruction": "Classify the following as a fruit or vegetable: tomato.", "response": "Botanically, a tomato is a fruit because it develops from the flower of the plant and contains seeds."}
+{"instruction": "What is the Pythagorean theorem?", "response": "The Pythagorean theorem states that in a right triangle, the square of the hypotenuse equals the sum of the squares of the other two sides: a squared plus b squared equals c squared."}
+{"instruction": "Explain what an API is.", "response": "An API (Application Programming Interface) is a set of rules and protocols that allows different software applications to communicate with each other."}
+{"instruction": "What is the boiling point of water at sea level?", "response": "The boiling point of water at sea level is 100 degrees Celsius or 212 degrees Fahrenheit."}
+{"instruction": "Who wrote Romeo and Juliet?", "response": "Romeo and Juliet was written by William Shakespeare."}
+{"instruction": "What is machine learning?", "response": "Machine learning is a subset of artificial intelligence where computers learn patterns from data to make predictions or decisions without being explicitly programmed for each task."}
+{"instruction": "Calculate 256 divided by 8.", "response": "256 divided by 8 is 32."}
+{"instruction": "What is the difference between RAM and ROM?", "response": "RAM (Random Access Memory) is volatile memory that temporarily stores data while a computer is running, while ROM (Read-Only Memory) is non-volatile memory that permanently stores firmware and boot instructions."}
+{"instruction": "Name three programming languages.", "response": "Three programming languages are Python, JavaScript, and Rust."}
+{"instruction": "What is the square root of 144?", "response": "The square root of 144 is 12."}
+{"instruction": "Explain what DNA stands for and what it does.", "response": "DNA stands for Deoxyribonucleic Acid. It is a molecule that carries the genetic instructions for the development, functioning, and reproduction of all living organisms."}
+{"instruction": "What is the capital of Japan?", "response": "The capital of Japan is Tokyo."}
+{"instruction": "Describe what a firewall does in computing.", "response": "A firewall is a network security system that monitors and controls incoming and outgoing network traffic based on predetermined security rules, acting as a barrier between trusted and untrusted networks."}
+{"instruction": "What is 17 squared?", "response": "17 squared is 289."}
+{"instruction": "Explain the difference between HTTP and HTTPS.", "response": "HTTP transmits data in plain text, while HTTPS encrypts data using TLS/SSL, providing secure communication between a web browser and server."}
+{"instruction": "What is the smallest prime number?", "response": "The smallest prime number is 2."}
+{"instruction": "Define 'containerization' in software engineering.", "response": "Containerization is a method of packaging an application along with its dependencies and configuration into a standardized unit called a container, enabling consistent deployment across different environments."}
+{"instruction": "What percentage is 3 out of 25?", "response": "3 out of 25 is 12 percent."}
+{"instruction": "Name the three states of matter.", "response": "The three common states of matter are solid, liquid, and gas."}
+{"instruction": "What does GPU stand for?", "response": "GPU stands for Graphics Processing Unit."}
+{"instruction": "Explain what version control is.", "response": "Version control is a system that tracks changes to files over time, allowing developers to collaborate, revert to previous versions, and maintain a history of modifications to their codebase."}
+{"instruction": "What is the largest ocean on Earth?", "response": "The largest ocean on Earth is the Pacific Ocean."}
+{"instruction": "Convert 1 kilometer to meters.", "response": "1 kilometer is equal to 1000 meters."}
+{"instruction": "What is a REST API?", "response": "A REST API is an architectural style for web services that uses standard HTTP methods like GET, POST, PUT, and DELETE to perform operations on resources identified by URLs."}
+{"instruction": "What is the freezing point of water?", "response": "The freezing point of water is 0 degrees Celsius or 32 degrees Fahrenheit."}
+{"instruction": "Explain what LoRA is in the context of machine learning.", "response": "LoRA (Low-Rank Adaptation) is a parameter-efficient fine-tuning technique that adds small trainable matrices to frozen pre-trained model weights, drastically reducing the number of parameters that need to be trained."}
+{"instruction": "What is binary code?", "response": "Binary code is a numbering system that uses only two digits, 0 and 1, to represent data and instructions in computers."}
+{"instruction": "Name the seven continents.", "response": "The seven continents are Africa, Antarctica, Asia, Australia, Europe, North America, and South America."}
+{"instruction": "What does HTML stand for?", "response": "HTML stands for HyperText Markup Language."}
+{"instruction": "Explain what a database index is.", "response": "A database index is a data structure that improves the speed of data retrieval operations by providing quick lookup paths to rows in a table, similar to an index in a book."}
+{"instruction": "What is 2 to the power of 10?", "response": "2 to the power of 10 is 1024."}
+{"instruction": "What is the difference between a compiler and an interpreter?", "response": "A compiler translates an entire program into machine code before execution, while an interpreter translates and executes code line by line at runtime."}
+{"instruction": "What planet is known as the Red Planet?", "response": "Mars is known as the Red Planet due to the iron oxide on its surface giving it a reddish appearance."}
+{"instruction": "Define 'latency' in computing.", "response": "Latency is the time delay between a request being sent and the response being received, often measured in milliseconds."}
+{"instruction": "What is the value of pi to 5 decimal places?", "response": "The value of pi to 5 decimal places is 3.14159."}
+{"instruction": "Explain what Docker is.", "response": "Docker is a platform that uses containerization technology to package applications and their dependencies into lightweight, portable containers that can run consistently across different computing environments."}

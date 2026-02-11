@@ -1,0 +1,19 @@
+tenants:
+  - id: tenant-a
+    api_key: "key-a-xxx"
+    tier: premium
+    rate_limit: 100
+    priority: 10
+    model: smollm2:360m
+  - id: tenant-b
+    api_key: "key-b-xxx"
+    tier: basic
+    rate_limit: 20
+    priority: 1
+    model: null
+  - id: tenant-c
+    api_key: "key-c-xxx"
+    tier: standard
+    rate_limit: 50
+    priority: 5
+    model: null

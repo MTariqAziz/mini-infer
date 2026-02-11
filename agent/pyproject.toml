@@ -1,0 +1,11 @@
+[project]
+name = "platform-agent"
+version = "0.1.0"
+description = "Agent Runtime for AI Inference Platform"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.34.0",
+    "httpx>=0.28.0",
+    "prometheus-client>=0.21.0",
+]

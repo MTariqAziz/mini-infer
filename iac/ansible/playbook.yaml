@@ -1,0 +1,25 @@
+---
+- name: Deploy AI Inference Platform
+  hosts: ml_servers
+  become: true
+  vars:
+    ollama_model: "smollm2:360m"
+    ollama_port: 11434
+    nvidia_driver_version: "535"
+    platform_dir: /opt/ai-platform
+    compose_version: "2.24.0"
+
+  roles:
+    - ml-server
+
+  post_tasks:
+    - name: Show deployment summary
+      ansible.builtin.debug:
+        msg: |
+          Platform deployed successfully!
+            Docker Compose: {{ platform_dir }}/docker-compose.yml
+            Gateway:        http://{{ ansible_host }}:8000
+            Grafana:        http://{{ ansible_host }}:3000
+            Traefik:        http://{{ ansible_host }}:8080
+            Prometheus:     http://{{ ansible_host }}:9090
+            Model:          {{ ollama_model }}

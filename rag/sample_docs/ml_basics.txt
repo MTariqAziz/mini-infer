@@ -1,0 +1,137 @@
+Machine Learning Fundamentals
+
+Introduction to Machine Learning
+
+Machine learning is a subset of artificial intelligence that focuses on building systems that learn from data to make decisions or predictions without being explicitly programmed. Instead of writing specific rules, machine learning algorithms identify patterns in data and use those patterns to make inferences on new, unseen data. The field draws on statistics, computer science, and optimization theory.
+
+Types of Machine Learning
+
+Supervised Learning
+
+Supervised learning is the most common type of machine learning. In supervised learning, the algorithm learns from labeled training data, where each example consists of an input (features) and the desired output (label or target). The goal is to learn a mapping function from inputs to outputs that can generalize to new, unseen examples.
+
+Common supervised learning tasks include classification (predicting a categorical label, such as spam vs. not spam) and regression (predicting a continuous value, such as house prices). The algorithm adjusts its parameters during training to minimize the difference between its predictions and the actual labels, typically measured by a loss function.
+
+Unsupervised Learning
+
+Unsupervised learning works with unlabeled data. The algorithm must discover hidden patterns, structures, or relationships in the data without any guidance about what the correct output should be. This is particularly useful for exploratory data analysis, dimensionality reduction, and finding natural groupings in data.
+
+Common unsupervised learning tasks include clustering (grouping similar data points together), dimensionality reduction (reducing the number of features while preserving important information), and anomaly detection (identifying unusual data points that differ significantly from the majority).
+
+Reinforcement Learning
+
+Reinforcement learning involves an agent that learns to make decisions by interacting with an environment. The agent takes actions in the environment and receives rewards or penalties based on the outcomes. The goal is to learn a policy that maximizes the cumulative reward over time.
+
+Key concepts in reinforcement learning include the state (the current situation), action (what the agent can do), reward (feedback signal), and policy (the strategy that maps states to actions). Famous applications include game-playing AI like AlphaGo and robotics control systems. Q-learning and policy gradient methods are widely used reinforcement learning algorithms.
+
+Common Machine Learning Algorithms
+
+Linear Regression
+
+Linear regression is one of the simplest and most widely used algorithms. It models the relationship between a dependent variable and one or more independent variables by fitting a linear equation to the observed data. The equation takes the form y = mx + b for simple linear regression, or y = w1*x1 + w2*x2 + ... + wn*xn + b for multiple linear regression. The coefficients are typically estimated using the ordinary least squares method, which minimizes the sum of squared residuals.
+
+Logistic Regression
+
+Despite its name, logistic regression is a classification algorithm. It uses the logistic (sigmoid) function to model the probability of a binary outcome. The sigmoid function maps any real number to a value between 0 and 1, making it suitable for probability estimation. Logistic regression is widely used in medical diagnosis, credit scoring, and marketing analytics.
+
+Decision Trees
+
+Decision trees are versatile algorithms that can perform both classification and regression tasks. They work by recursively splitting the data based on feature values, creating a tree-like structure of decisions. Each internal node represents a test on a feature, each branch represents an outcome of the test, and each leaf node represents a prediction.
+
+Key advantages of decision trees include interpretability (the decision process can be visualized), the ability to handle both numerical and categorical data, and minimal data preprocessing requirements. However, they are prone to overfitting, especially when the tree is very deep. Popular algorithms for building decision trees include CART (Classification and Regression Trees), ID3, and C4.5.
+
+Random Forests
+
+Random forests are an ensemble learning method that builds multiple decision trees and combines their predictions. Each tree is trained on a random subset of the data (bootstrap sampling) and considers a random subset of features at each split. The final prediction is made by majority vote (classification) or averaging (regression). Random forests reduce overfitting compared to individual decision trees and are one of the most robust and widely used algorithms.
+
+Neural Networks
+
+Artificial neural networks are inspired by the structure of biological neural networks. They consist of layers of interconnected nodes (neurons). A typical neural network has an input layer, one or more hidden layers, and an output layer. Each connection between neurons has a weight, and each neuron applies an activation function to its weighted inputs.
+
+During training, the network adjusts its weights using backpropagation and gradient descent to minimize a loss function. Common activation functions include ReLU (Rectified Linear Unit), sigmoid, and tanh. Deep neural networks (with many hidden layers) can learn hierarchical representations of data, enabling them to capture complex patterns.
+
+Support Vector Machines (SVMs)
+
+Support Vector Machines are powerful algorithms for classification and regression. SVMs find the hyperplane that best separates classes in the feature space, maximizing the margin between the closest data points of different classes (called support vectors). SVMs can handle non-linear decision boundaries using the kernel trick, which maps the data into a higher-dimensional space where linear separation is possible. Common kernels include linear, polynomial, and RBF (Radial Basis Function).
+
+K-Means Clustering
+
+K-Means is one of the simplest and most popular unsupervised learning algorithms. It partitions n observations into k clusters, where each observation belongs to the cluster with the nearest mean (centroid). The algorithm works iteratively: (1) initialize k centroids randomly, (2) assign each data point to the nearest centroid, (3) recalculate centroids as the mean of all assigned points, (4) repeat steps 2-3 until convergence. The main limitation is that k must be specified in advance. The elbow method and silhouette analysis are common techniques for choosing the optimal number of clusters.
+
+K-Nearest Neighbors (KNN)
+
+K-Nearest Neighbors is a simple, instance-based learning algorithm. For classification, it assigns a new data point to the class most common among its k nearest neighbors. For regression, it predicts the average value of the k nearest neighbors. KNN makes no assumptions about the underlying data distribution, making it a non-parametric algorithm. The choice of k and the distance metric (e.g., Euclidean, Manhattan) significantly affect performance.
+
+Training, Validation, and Test Splits
+
+Proper data splitting is crucial for building reliable machine learning models. The standard practice divides the dataset into three parts:
+
+Training Set (typically 60-80% of the data): Used to train the model by adjusting its parameters. The model learns patterns from this data.
+
+Validation Set (typically 10-20% of the data): Used during training to tune hyperparameters and make decisions about model architecture. It provides an unbiased evaluation of the model during the training process and helps prevent overfitting.
+
+Test Set (typically 10-20% of the data): Used only after the model is fully trained and all hyperparameters are set. It provides a final, unbiased estimate of how the model will perform on completely new, unseen data. The test set should never be used during training or hyperparameter tuning.
+
+A common mistake is to use the test set for model selection or hyperparameter tuning, which leads to overly optimistic performance estimates. This is known as data leakage.
+
+Overfitting and Regularization
+
+Overfitting occurs when a model learns the training data too well, including its noise and random fluctuations, rather than the underlying pattern. An overfitted model performs excellently on training data but poorly on new, unseen data. Signs of overfitting include a large gap between training and validation performance.
+
+Regularization techniques help prevent overfitting by adding constraints to the model:
+
+L1 Regularization (Lasso): Adds the sum of absolute values of weights to the loss function. This can drive some weights to exactly zero, effectively performing feature selection.
+
+L2 Regularization (Ridge): Adds the sum of squared weights to the loss function. This penalizes large weights but rarely drives them to exactly zero.
+
+Elastic Net: Combines L1 and L2 regularization.
+
+Dropout: Used in neural networks, randomly sets a fraction of neurons to zero during training, preventing co-adaptation of neurons.
+
+Early Stopping: Monitors validation performance during training and stops when it begins to degrade, even if training loss continues to decrease.
+
+Feature Engineering
+
+Feature engineering is the process of using domain knowledge to create new features or transform existing ones to improve model performance. Good feature engineering often has a bigger impact than choosing a more complex algorithm.
+
+Common techniques include:
+- One-hot encoding for categorical variables
+- Normalization and standardization of numerical features
+- Log transforms for skewed distributions
+- Polynomial features for capturing non-linear relationships
+- Feature interaction (combining features)
+- Text vectorization (TF-IDF, word embeddings)
+- Time-based features (day of week, month, season)
+- Binning continuous variables into categories
+
+Feature selection methods help identify the most relevant features: filter methods (correlation, mutual information), wrapper methods (forward/backward selection), and embedded methods (L1 regularization, tree-based feature importance).
+
+Model Evaluation Metrics
+
+Accuracy
+
+Accuracy is the ratio of correct predictions to total predictions. While intuitive, accuracy can be misleading for imbalanced datasets. For example, if 95% of emails are not spam, a model that always predicts "not spam" achieves 95% accuracy despite being useless for spam detection.
+
+Precision
+
+Precision is the ratio of true positives to all predicted positives. It answers the question: "Of all items the model predicted as positive, how many actually are positive?" High precision means few false positives. Precision is important when the cost of false positives is high.
+
+Recall (Sensitivity)
+
+Recall is the ratio of true positives to all actual positives. It answers the question: "Of all actual positive items, how many did the model correctly identify?" High recall means few false negatives. Recall is important when the cost of missing positive cases is high, such as in medical diagnosis.
+
+F1 Score
+
+The F1 score is the harmonic mean of precision and recall: F1 = 2 * (precision * recall) / (precision + recall). It provides a single metric that balances both precision and recall. The F1 score is particularly useful when you need to balance false positives and false negatives, and when the class distribution is uneven.
+
+AUC-ROC
+
+The Area Under the Receiver Operating Characteristic Curve (AUC-ROC) measures the model's ability to discriminate between positive and negative classes across all possible classification thresholds. The ROC curve plots the true positive rate against the false positive rate. An AUC of 1.0 represents a perfect model, while 0.5 represents random guessing. AUC-ROC is threshold-independent and useful for comparing models overall.
+
+Cross-Validation
+
+Cross-validation is a resampling technique used to evaluate model performance more robustly. The most common form is k-fold cross-validation, where the data is divided into k equal folds. The model is trained k times, each time using k-1 folds for training and 1 fold for validation. The final performance is the average across all k iterations.
+
+Stratified k-fold cross-validation ensures that each fold maintains the same class distribution as the original dataset, which is particularly important for imbalanced datasets. Leave-one-out cross-validation (LOOCV) is a special case where k equals the number of data points, and each data point serves as a single validation example. While LOOCV provides an unbiased estimate, it is computationally expensive for large datasets.
+
+Cross-validation provides a more reliable estimate of model performance than a single train-test split and helps detect overfitting by revealing variance in performance across different data subsets.

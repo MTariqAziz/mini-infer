@@ -1,0 +1,128 @@
+{
+  "annotations": { "list": [] },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "Total Request Rate",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 0 },
+      "targets": [
+        { "expr": "sum(rate(request_count[1m]))", "legendFormat": "Gateway", "refId": "A" },
+        { "expr": "sum(rate(rag_queries_total[1m]))", "legendFormat": "RAG", "refId": "B" },
+        { "expr": "sum(rate(agent_runs_total[1m]))", "legendFormat": "Agent", "refId": "C" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "reqps" }, "overrides": [] }
+    },
+    {
+      "title": "Gateway Latency (p50/p95/p99)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 0 },
+      "targets": [
+        { "expr": "histogram_quantile(0.5, rate(request_latency_seconds_bucket[5m]))", "legendFormat": "p50", "refId": "A" },
+        { "expr": "histogram_quantile(0.95, rate(request_latency_seconds_bucket[5m]))", "legendFormat": "p95", "refId": "B" },
+        { "expr": "histogram_quantile(0.99, rate(request_latency_seconds_bucket[5m]))", "legendFormat": "p99", "refId": "C" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "s" }, "overrides": [] }
+    },
+    {
+      "title": "Rate Limit Hits",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 0 },
+      "targets": [
+        { "expr": "sum by (tenant_id) (rate(rate_limit_hits[5m]))", "legendFormat": "{{tenant_id}}", "refId": "A" }
+      ]
+    },
+    {
+      "title": "Tokens Generated",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 8 },
+      "targets": [
+        { "expr": "sum by (tenant_id) (rate(tokens_generated[5m]))", "legendFormat": "{{tenant_id}}", "refId": "A" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] }
+    },
+    {
+      "title": "Queue Depth",
+      "type": "gauge",
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 8 },
+      "targets": [
+        { "expr": "sum(queue_depth)", "legendFormat": "Total Queue", "refId": "A" }
+      ],
+      "fieldConfig": { "defaults": { "max": 50 }, "overrides": [] }
+    },
+    {
+      "title": "Registry Models & Versions",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 8 },
+      "targets": [
+        { "expr": "registry_models_total", "legendFormat": "Models", "refId": "A" },
+        { "expr": "registry_versions_total", "legendFormat": "Versions", "refId": "B" }
+      ]
+    },
+    {
+      "title": "RAG Queries by Mode",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 16 },
+      "targets": [
+        { "expr": "sum by (mode) (rate(rag_queries_total[5m]))", "legendFormat": "{{mode}}", "refId": "A" }
+      ]
+    },
+    {
+      "title": "RAG Feedback",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 16 },
+      "targets": [
+        { "expr": "rag_feedback_total{sentiment=\"positive\"}", "legendFormat": "Positive", "refId": "A" },
+        { "expr": "rag_feedback_total{sentiment=\"negative\"}", "legendFormat": "Negative", "refId": "B" }
+      ]
+    },
+    {
+      "title": "Fine-Tuning Jobs",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 16 },
+      "targets": [
+        { "expr": "finetune_jobs_active", "legendFormat": "Active", "refId": "A" },
+        { "expr": "finetune_jobs_completed", "legendFormat": "Completed", "refId": "B" },
+        { "expr": "finetune_jobs_failed", "legendFormat": "Failed", "refId": "C" }
+      ]
+    },
+    {
+      "title": "Agent Executions",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 24 },
+      "targets": [
+        { "expr": "sum by (agent_type) (rate(agent_runs_total[5m]))", "legendFormat": "{{agent_type}}", "refId": "A" }
+      ]
+    },
+    {
+      "title": "Agent Latency",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 24 },
+      "targets": [
+        { "expr": "histogram_quantile(0.95, rate(agent_latency_seconds_bucket[5m]))", "legendFormat": "p95", "refId": "A" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "s" }, "overrides": [] }
+    },
+    {
+      "title": "Proxy Requests by Service",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 32 },
+      "targets": [
+        { "expr": "sum by (service) (rate(proxy_requests[5m]))", "legendFormat": "{{service}}", "refId": "A" }
+      ]
+    }
+  ],
+  "schemaVersion": 39,
+  "tags": ["platform"],
+  "templating": { "list": [] },
+  "time": { "from": "now-1h", "to": "now" },
+  "timepicker": {},
+  "timezone": "",
+  "title": "AI Inference Platform",
+  "uid": "platform-overview",
+  "version": 1
+}
